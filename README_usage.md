@@ -244,6 +244,13 @@ lilToon の FakeShadow で前髪の影を作るときなど、同一のメッシ
 
 ## トラブルシューティング
 
+### `VRM Export Description` のExpression編集欄の表示が崩れる、または一覧からブレンドシェイプを選びづらい
+
+プロジェクトに [Modular Avatar](https://modular-avatar.nadena.dev/ja/) 1.13以上を追加すると、別ウィンドウでブレンドシェイプを検索して割り当てられます。
+
+1. `VRM Export Description` の `Expressions` で編集したい表情を開き、ブレンドシェイプ名の欄の直下にある `Select` をクリックします。
+2. 検索欄に名前の一部を入力して候補を絞り込み、割り当てたいブレンドシェイプをダブルクリックします。
+
 <a name="mouv-appearance"></a>
 
 ### 出力した `.mouv` の見た目が元のアバターと異なる
