@@ -425,12 +425,25 @@ namespace Baku.MaterialOverrideVrmVRC
             }
         }
 
+        bool ConfirmExportTarget()
+        {
+            var target = EditorUserBuildSettings.activeBuildTarget;
+            if (target == BuildTarget.StandaloneWindows || target == BuildTarget.StandaloneWindows64) return true;
+
+            return EditorUtility.DisplayDialog(
+                Text("Windows以外へのエクスポート", "Non-Windows Export"),
+                Text($"現在のビルドターゲットは {target} です。\n\nこのまま出力した .mouv は、Windowsアプリでは読み込めません。続行しますか？",
+                    $"The current build target is {target}.\n\nWindows applications cannot load the exported .mouv file. Continue?"),
+                Text("続行", "Continue"), Text("キャンセル", "Cancel"));
+        }
+
         async void ExportBatch()
         {
             if (busy || !BatchApiAvailable) return;
             try
             {
                 batchBridge.ValidateAvatar(avatar);
+                if (!ConfirmExportTarget()) return;
                 var output = EditorUtility.SaveFilePanel(Text(".mouvをエクスポート", "Export .mouv"), "", avatar.name, "mouv");
                 if (string.IsNullOrEmpty(output)) return;
                 busy = true;
@@ -641,6 +654,7 @@ namespace Baku.MaterialOverrideVrmVRC
             try
             {
                 if (!snapshot) throw new LocalizedExportException("マテリアル情報を指定してください。", "Select material information.");
+                if (!ConfirmExportTarget()) return;
                 var output = EditorUtility.SaveFilePanel(Text(".mouvをエクスポート", "Export .mouv"), "", avatar ? avatar.name : "avatar", "mouv");
                 if (string.IsNullOrEmpty(output)) return;
                 await ExportIndividualAsync(output);
